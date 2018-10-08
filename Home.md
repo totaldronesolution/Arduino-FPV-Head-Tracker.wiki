@@ -59,13 +59,3 @@ This project is made as user-friendly as possible while maintaining flexibility 
 
 A quick test-video can be found here. It's hard to show if a headtracker works well or not, so it's just a quick test-video.https://dl.dropbox.com/u/3947315/Videogdp.3gp
 
-<nav>
-  <ul>
-    <li><a href="https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki">Home</a></li>
-    <li><a href="https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki/Connection-pinout">Connection pinout</a></li>
-    <li><a href="https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki/Getting-the-Arduino-software-set-up">Getting the Arduino software set up</a></li>
-    <li><a href="https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki/Using-The-GUI">Using The GUI</a></li>
-    <li><a href="https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki/General-questions">General questions</a></li>
-    <li><a href="https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki/Pictures-from-other-Build">Pictures from other Build</a></li>
-  </ul>
-</nav>
