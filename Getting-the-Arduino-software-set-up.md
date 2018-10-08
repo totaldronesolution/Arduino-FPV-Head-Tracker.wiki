@@ -20,3 +20,24 @@ Hopefully that's it, and you are ready to go.
 Some known limitations:
 •	The sensorboard must be orientated with the components up.
 •	Nothing in the GUI is "idiot proof". It will accept more or less everything and just do it.
+
+Here’s a shot of the two pieces of hardware as they appear out of the package:
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/e.jpg)
+
+Assembled hardware - just missing connections to RC-transmitter. It’s not visible in this picture, but there’s a wire jumper on the bottom of the Arduino that connects the Arduino ground to the sensor board’s ground.
+ 
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/f.jpg)
+**Graphical user interface**
+ 
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/g.jpg)
+
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/h.png)
+**- GUI showing advanced settings too:**
+ 
+
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/i.png)
+
+**Headtracker sensor plots, raw, filtered etc:**
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/j.png)
+ 
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/k.png)
