@@ -29,12 +29,8 @@ This project is made as user-friendly as possible while maintaining flexibility 
 
 A quick test-video can be found here. It's hard to show if a headtracker works well or not, so it's just a quick test-video.https://dl.dropbox.com/u/3947315/Videogdp.3gp
 
-
- 
-Connection pinout
-
- 
-Figure: Connection diagram (centering button not shown between D11 and GND) 
+**Connection pinout**
+![Connection diagram (centering button not shown between D11 and GND)](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/a.png)
 
  
 Assembly and flashing quick guide 
@@ -63,13 +59,9 @@ The sensor board pins match pretty well with the Arduino pins, so you can just c
 The recommended configuration for the sensor board is to place it underneath the Arduino board, like in the following picture. It is, however, possible to remotely mount the sensor board away from the Arduino module, or place it in other configurations. Just make sure the pins match as specified. Please remember that the magnetometer is pretty sensitive. Even small currents nearby will cause a magnetic field. If it's a constant field, chances are you can calibrate it, but please be aware of this problem.
 
 You can test your board without soldering the sensor board and using a temporary jumper between GND and A6.Once your tests are complete and you have the tracker working, solder the sensor board to the Arduino, and solder in a permanent jumper between the Arduino’s GND pin and A6. You can also (optionally) cut or desolder unused pins from the Arduino, including the 6-pin ISP header.
-
+![Recommended hardware assembly configuration. Jumper between A6 and GND (underneath the Arduino) cannot be seen in this image](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/b.jpg)
  
-Figure: Recommended hardware assembly configuration. Jumper between A6 and GND (underneath the Arduino) cannot be seen in this image.
-
-
- 
-Figure: For testing, a simple jumper can be used. Not recommended for final installation.
+![For testing, a simple jumper can be used. Not recommended for final installation.](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/c.jpg)
 
 
 Getting the Arduino software set up:
@@ -79,7 +71,7 @@ Getting the Arduino software set up:
 4.	Download the latest headtracker-software from http://code.google.com/p/open-headtracker/
 5.	Open Arduino IDE (the program), Select file -> Open, find the headtracker software downloaded and open the file DIY_headtracker.ino
 6.	You should now have a window looking pretty much like this:
- 
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/wiki/Home/_edit)
 7.	Go to tools -> Board and select "Arduino Nano w/Atmega328
 8.	Go to tools -> Serial port -> Select the com-port used by Arduino (you should remember the port-number for later use in the GUI).
 9.	Press the left-arrow in Arduino IDE to upload, or select file -> Upload, or press Ctrl + u.
@@ -97,119 +89,124 @@ Some known limitations:
 
 
 Here’s a shot of the two pieces of hardware as they appear out of the package:
- 
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/e.jpg)
 
 Assembled hardware - just missing connections to RC-transmitter. It’s not visible in this picture, but there’s a wire jumper on the bottom of the Arduino that connects the Arduino ground to the sensor board’s ground.
  
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/f.jpg)
+**Graphical user interface**
+ 
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/g.jpg)
 
-Early test-version:
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/h.png)
+**- GUI showing advanced settings too:**
  
 
-Graphical user interface
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/i.png)
+
+**Headtracker sensor plots, raw, filtered etc:**
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/j.png)
  
-
-- GUI showing advanced settings too:
- 
-
-
-
-Headtracker sensor plots, raw, filtered etc:
- 
- 
-
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/k.png)
 
 
 Using the GUI 
 
 
-PPM channels
+**PPM channels**
 Used to set the PPM-channel pan, tilt, and roll are assigned to.
 
-Center
+**Center**
 The center position of the servo for each axis.
 
-End
+**End**
 Servo travel endpoints (maximum and minimum)
 
-Gain
+**Gain**
 The gain determines how much the servo should move for a given amount of tracker movement. Default is 170 which pretty much gives 1:1 (90 degrees head-movement = 90 degrees servo movement). 
 
 
-All the "advanced settings"
+**All the "advanced settings"**
 - - - - 
-LP filter at tilt/roll [%]
+**LP filter at tilt/roll [%]**
 Lowpass-filter of the final tilt/roll output.
 1 = max lowpass/time constant. Will give very smooth, but also very slow change. 
 100 = lowpass off. 
 
-LP filter at pan [%]
+**LP filter at pan [%]**
 Lowpass-filter of the final pan output.
 1 = max lowpass/time constant. Will give very smooth, but also very slow change. 
 100 = lowpass off. 
 
-Gyro weight on tilt/roll [%]
+**Gyro weight on tilt/roll [%]**
 How much do we thrust the gyro compared to the accelerometer on the tilt/roll axis? Accelerometer is noisy and should only be used to slowly compensate for drift. 
 100 = only use gyro.
 0 = only use accelerometer
 
-Gyro weight on pan [%]
+**Gyro weight on pan [%]**
 How much do we thrust the gyro compared to the magnetometer on the pan-axis? The gyro is a lot more accurate, so magnetometer should only be used to slowly compensate drift. 
 100 = only use gyro
 0 = only use magnetometer
 
-Servo pulse variation
+**Servo pulse variation**
 In short: Servo travel adjustment.
 
 Used to set the max variation of the pulse-width in the PPM signal. The unit is microseconds*2 - matching the Atmega timer 
 
-Servo center
+**Servo center**
 In short: Servo neutral position
 
 Used to set the center/default length of the pulse-width in the PPM signal. The unit is microseconds*2 - matching the Atmega timer 
 
-Tilt and roll gain
+**Tilt and roll gain**
 Gain of the servo. You decide if you want to turn the head 10 degrees or 360 degrees to get full travel. 
 
-Pan gain
+**Pan gain**
 Gain of the servo. You decide if you want to turn the head 10 degrees or 360 degrees to get full travel. 
 
 Reverse (Tilt, roll and Pan)
 used to inverse the servo direction. 
 
 
-General questions
+## General questions
 
-Can I use other Arduino versions?
+**Can I use other Arduino versions?**
 Sure, all Arduino boards should have the necessary pins available (as far as I know). I have choosen Arduino Nano as it's cheap, small, have FTDI onboard and the regulator can handle a bit higher current, compared to Arduino Pro etc. But pick whatever you prefer/have available. 
 
-Can I use other sensors?
+**Can I use other sensors?**
 It should be pretty easy to use other sensors, as long as it's I2C. Update the sensor-init, sensor-reading and the sensor-configuration and you should more or less be good to go. I'll maybe add support for another IMU later. 
 
-Can I buy a headtracker from you?
+**Can I buy a headtracker from you?**
 No, it's meant as a DIY project. It's easy to make, and it should be pretty straight forward. I like to develop, but care little about sale etc.  
 
-Can I sell this?
+**Can I sell this?**
 Feel free. I can imagine a few people would like to buy a nice ready-made unit, but it would be great to know if you use my software/work. But in general it's uploaded with no strings attached. 
 
-What about copyright/license etc?
+**What about copyright/license etc?**
 It's uploaded as OpenSource, and I expect it to be used and abused - don't really see much sense in "protecting" my work. So feel free to use it for whatever purpose.
 
 
 
 
-A few pictures from other peoples build, for reference
+**A few pictures from other peoples build, for reference**
 SpookiePower 
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/l.jpg)
  
- 
-
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/k.jpg)
 SubSonic:
   
- 
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/m.jpg)
 
-Jalves:
- 
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/n.jpg)
 
-BlueAngel
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/o.jpg)
+**Jalves:**
  
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/p.jpg)
+**BlueAngel**
  
+ ![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/q.jpg)
  
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/r.jpg)
+
+![](https://github.com/totaldronesolution/Arduino-FPV-Head-Tracker/blob/master/Images/s.jpg)
